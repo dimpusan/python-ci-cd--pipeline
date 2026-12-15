@@ -3,10 +3,12 @@ from flask import Flask, jsonify
 
 app = Flask(__name__)
 
+users = []
+
 
 @app.route("/")
 def home():
-    return "Welcome to my Python DevSecOps application!"
+    return "Welcome to my DevSecOps application!"
 
 
 @app.route("/health")
@@ -16,13 +18,9 @@ def health():
 
 @app.route("/add/<int:a>/<int:b>")
 def add_numbers(a, b):
-    result = a - b  # Intentional bug
+    result = a - b  # INTENTIONAL BUG
 
-    return jsonify(
-        number1=a,
-        number2=b,
-        result=result
-    )
+    return jsonify(result=result), 200
 
 
 if __name__ == "__main__":
