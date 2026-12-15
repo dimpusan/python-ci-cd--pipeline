@@ -21,11 +21,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Step 1: Download source code
+      # Step 1: Checkout source code
       - name: Checkout source code
         uses: actions/checkout@v4
 
-      # Step 2: Install Python
+      # Step 2: Setup Python
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
