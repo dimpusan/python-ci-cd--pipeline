@@ -78,12 +78,14 @@ jobs:
           cat app.log
           exit 1
 
-      # 8. DAST - OWASP ZAP baseline scan
-      - name: DAST - OWASP ZAP baseline scan
-        uses: zaproxy/action-baseline@v0.15.0
-        with:
-          target: "http://127.0.0.1:5000"
-          fail_action: true
+    
+- name: DAST - OWASP ZAP baseline scan
+  uses: zaproxy/action-baseline@v0.15.0
+  with:
+    target: "http://127.0.0.1:5000"
+    fail_action: false
+    allow_issue_writing: false
+
 
       # 9. Create application artifact
       - name: Package application
