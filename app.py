@@ -8,7 +8,7 @@ users = []
 
 @app.route("/")
 def home():
-    return "Welcome to my DevSecOps application!"
+    return "Welcome to my Python DevSecOps application!"
 
 
 @app.route("/health")
@@ -18,9 +18,13 @@ def health():
 
 @app.route("/add/<int:a>/<int:b>")
 def add_numbers(a, b):
-    result = a - b  # INTENTIONAL BUG
+    result = a + b
 
-    return jsonify(result=result), 200
+    return jsonify(
+        number1=a,
+        number2=b,
+        result=result
+    ), 200
 
 
 if __name__ == "__main__":
